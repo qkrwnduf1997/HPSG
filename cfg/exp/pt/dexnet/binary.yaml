@@ -1,0 +1,14 @@
+# @package _global_
+trainer:
+  reward_type: binary
+
+env:
+  object:
+    object_type: dexnet
+    num_objects: 10
+    max_spawn_objects: 10
+
+hydra:
+  output_subdir: cfg
+  run:
+    dir: log/pt/dexnet/binary

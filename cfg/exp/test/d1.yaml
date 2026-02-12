@@ -1,0 +1,12 @@
+# @package _global_
+trainer:
+  episode_limit: 300
+  step_limit: 50
+  value_model:
+    model_weights: weights/trained/da_1.pth
+
+env:
+  render_mode: "main"
+  object:
+    num_objects: 35
+    max_spawn_objects: 30

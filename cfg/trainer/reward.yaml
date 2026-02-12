@@ -1,0 +1,20 @@
+data_dir: "dataset/train/"
+dataset_size: 16520
+
+batches: 100000
+accumulate_every: 16
+validate_every: 200
+save_every: 100
+
+learning_rate: 1e-4
+scheduler:
+  t_0: 500
+  t_mult: 1
+
+reward_model:
+  num_rotations: 8
+  q_map_resolution: 20
+  tb_path: ${hydra:run.dir}/tb
+  model_path: ${hydra:run.dir}/models
+  model_weights: weights/trained/pt.pth
+

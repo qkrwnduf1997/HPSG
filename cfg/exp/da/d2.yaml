@@ -1,0 +1,12 @@
+# @package _global_
+trainer:
+  value_model:
+    model_weights: weights/trained/ft.pth
+  reward_model:
+    model_weights: weights/trained/rm.pth
+
+env:
+  object:
+    object_type: dexnet
+    num_objects: 10
+    max_spawn_objects: 10

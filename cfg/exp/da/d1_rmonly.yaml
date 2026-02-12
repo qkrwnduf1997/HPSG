@@ -1,0 +1,13 @@
+# @package _global_
+trainer:
+  step_limit: 50
+  rm_only: True
+  value_model:
+    model_weights: weights/trained/ft.pth
+  reward_model:
+    model_weights: weights/trained/rm.pth
+
+env:
+  object:
+    num_objects: 35
+    max_spawn_objects: 30

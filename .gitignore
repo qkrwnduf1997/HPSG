@@ -1,0 +1,12 @@
+# Byte-compiled
+__pycache__/
+
+# Hydra log
+log/
+# cfg/exp/
+
+# Dataset
+dataset/
+
+# pretrained weight
+weights/

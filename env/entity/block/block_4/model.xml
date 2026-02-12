@@ -1,0 +1,23 @@
+<mujoco model="4">
+  <default>
+    <default class="visual">
+      <geom group="2" type="mesh" contype="0" conaffinity="0" material="color_4" />
+    </default>
+    <default class="collision">
+      <geom group="3" type="mesh" solimp="0.95 0.99 0.0001" solref="0.01 1" />
+    </default>
+  </default>
+  <asset>
+    <mesh file="4.obj" />
+    <mesh file="4_collision_0.obj" />
+    <material name='color_4' specular='0.5' shininess='0.25'
+      rgba='0.929411765 0.788235294 0.282352941 1.0' />
+  </asset>
+  <worldbody>
+    <body name="4">
+      <site name="centroid" euler="0 0 0" />
+      <geom name="main_geom" mesh="4" class="visual" />
+      <geom mesh="4_collision_0" class="collision" />
+    </body>
+  </worldbody>
+</mujoco>

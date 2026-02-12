@@ -1,0 +1,17 @@
+random_seed: 1073
+
+datawriter:
+  split: "train" # train/test
+  num_samples: 4
+
+defaults:
+  - _self_
+  - trainer: dqn_test
+  - env: grasping
+  - override /hydra/hydra_logging: disabled
+  - override /hydra/job_logging: disabled
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .

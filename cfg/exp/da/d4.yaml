@@ -1,0 +1,19 @@
+# @package _global_
+random_seed: 2003
+trainer:
+  value_model:
+    model_weights: weights/trained/ft.pth
+  reward_model:
+    model_weights: weights/trained/rm.pth
+
+env:
+  object:
+    object_type: daily
+    num_objects: 10
+    max_spawn_objects: 10
+
+hydra:
+  output_subdir: cfg
+  run:
+    dir: log/da/d4_3
+

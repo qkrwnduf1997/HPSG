@@ -1,0 +1,35 @@
+episode_limit: 10000
+step_limit: 30
+start_learning_at: 100
+update_target_every: 4
+save_model_every: 100
+
+gamma: 0.5
+reward_type: binary # binary/rm_only/wsr/push/distance/collision
+
+use_lr_scheduler: True
+learning_rate: 5e-5
+scheduler:
+  T_0: 50
+  T_mult: 4
+  eta_min: 0.0
+
+use_decaying_epsilon: True
+epsilon_max: 0.5
+epsilon_min: 0.1
+
+buffer:
+  alpha: 0.5
+  beta: 0.0 # 1 - epsilon
+  capacity: 1000
+  batch_size: 4
+
+value_model:
+  num_rotations: 8
+  q_map_resolution: 20
+  tb_path: ${hydra:run.dir}/tb
+  model_path: ${hydra:run.dir}/models
+  model_weights: null
+
+logger:
+  enabled: True

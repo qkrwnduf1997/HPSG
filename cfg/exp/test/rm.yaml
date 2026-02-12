@@ -1,0 +1,4 @@
+# @package _global_
+trainer:
+  reward_model:
+    model_path: null

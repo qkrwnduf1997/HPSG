@@ -1,0 +1,10 @@
+random_seed: 1221
+
+defaults:
+  - _self_
+  - trainer: reward
+
+hydra:
+  output_subdir: cfg
+  run:
+    dir: log/${now:%m-%d-%H-%M}

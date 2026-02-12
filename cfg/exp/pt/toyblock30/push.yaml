@@ -1,0 +1,14 @@
+# @package _global_
+trainer:
+  step_limit: 50
+  reward_type: push
+
+env:
+  object:
+    num_objects: 35
+    max_spawn_objects: 30
+
+hydra:
+  output_subdir: cfg
+  run:
+    dir: log/pt/toyblock30/push

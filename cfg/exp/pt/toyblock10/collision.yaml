@@ -1,0 +1,8 @@
+# @package _global_
+trainer:
+  reward_type: collision
+
+hydra:
+  output_subdir: cfg
+  run:
+    dir: log/pt/toyblock10/collision

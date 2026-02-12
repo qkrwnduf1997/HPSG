@@ -1,0 +1,10 @@
+# @package _global_
+trainer:
+  reward_type: rm_only
+  value_model:
+    model_weights: weights/trained/pt.pth
+
+hydra:
+  output_subdir: cfg
+  run:
+    dir: log/ft/toyblock10/rmonly(pt_start)

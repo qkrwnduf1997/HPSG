@@ -1,0 +1,19 @@
+<mujoco model="debug_stick">
+    <default>
+        <default class="visual">
+            <geom group="2" type="mesh" contype="0" conaffinity="0" />
+        </default>
+    </default>
+    <asset>
+    </asset>
+    <worldbody>
+        <body name="root">
+            <joint name="debug_stick_x" type="slide" axis="1 0 0" />
+            <joint name="debug_stick_y" type="slide" axis="0 1 0" />
+            <body name="slider">
+                <geom size="0.01" type="sphere" class="visual" />
+                <site type="cylinder" pos="0 0 0.2" size="0.005 0.2" rgba="1 0 0 0.5" />
+            </body>
+        </body>
+    </worldbody>
+</mujoco>

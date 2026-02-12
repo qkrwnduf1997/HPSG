@@ -1,0 +1,10 @@
+# @package _global_
+trainer:
+  reward_type: wsr
+  value_model:
+    model_weights: weights/trained/pt.pth
+
+hydra:
+  output_subdir: cfg
+  run:
+    dir: log/ft/toyblock10/wsr(pt_start)

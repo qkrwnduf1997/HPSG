@@ -1,0 +1,40 @@
+is_real: False
+is_testing: True
+state_mode: rgbd # state representation (rgbd/heightmap)
+render_mode: off # rendering option (main/bird/off)
+spawn_height: 0.15
+workspace: [[0.1761, 0.6238], [-0.5234, -0.0765], [0.1775, 0.3]]
+step_limit: ${...trainer.step_limit}
+
+random_number_start: False
+individual_scene: False
+
+# entities
+object:
+  object_type: block # block/dexnet/daily
+  num_objects: 14 # lager than max_spawn_objects for domain randomization
+  max_spawn_objects: 10
+  object_scale: 0.77
+  mesh_id: null
+arena:
+  name: arena
+  num_objects: ${..object.num_objects}
+robot:
+  name: ur5e
+  home_pose: [0, -1.570796327, 1.570796327, -1.570796327, -1.570796327, 0]
+gripper:
+  name: robotiq_2f85
+  finger_thickness: 0.013
+  finger_width: 0.022
+  gripper_width: 0.085
+  min_length: 0.15
+bird_cam:
+  name: bird
+  pos: [0.4, -0.3, 0.54]
+  euler: [0, 0, 1.570796327]
+  resolution: [224, 224]
+main_cam:
+  name: main
+  pos: [1.5, 0, 1]
+  euler: [0, 1.047197551, 1.570796327]
+  resolution: [1024, 768]

@@ -1,0 +1,31 @@
+is_real: True
+max_spawn_objects: 10
+cam_height: 0.895 # m
+_448mm_to_px: 304 # Z=895mm
+workspace: [[-0.29044971, 0.11937671], [-0.67529884, -0.26904844], [0.17, 0.4]]
+cam_to_robot_mat:
+  [
+    [0.0043, 0.9998, 0.0193, -0.09277],
+    [0.9995, -0.0041, -0.0088, -0.46301],
+    [-0.0087, 0.0193, -0.9997, 0.87484],
+    [0, 0, 0, 1],
+  ]
+
+robot:
+  ip: "192.168.1.28"
+  j_home_pose:
+    [1.39626, -2.22232774, 1.687733, -1.0348057, -1.5646877, -0.27787827]
+  home_pose: [0.100, -0.200, 0.600, 3.14, 0.0, 3.14]
+  box_pose: [0.41723, -0.46301, 0.400, 3.14, 0.0, 3.14]
+
+gripper:
+  port: "/dev/ttyUSB0"
+  baudrate: 115200
+  finger_width: 0.04
+  opened_length: 0.17
+
+camera:
+  color_resolution: 720
+  depth_mode: "NFOV_UNBINNED"
+  roi_width_start: 525
+  roi_height_start: 180

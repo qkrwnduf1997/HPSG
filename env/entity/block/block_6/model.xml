@@ -1,0 +1,53 @@
+<mujoco model="6">
+  <default>
+    <default class="visual">
+      <geom group="2" type="mesh" contype="0" conaffinity="0" material="color_6" />
+    </default>
+    <default class="collision">
+      <geom group="3" type="mesh" solimp="0.95 0.99 0.0001" solref="0.01 1" />
+    </default>
+  </default>
+  <asset>
+    <mesh file="6.obj" />
+    <mesh file="6_collision_0.obj" />
+    <mesh file="6_collision_1.obj" />
+    <mesh file="6_collision_2.obj" />
+    <mesh file="6_collision_3.obj" />
+    <mesh file="6_collision_4.obj" />
+    <mesh file="6_collision_5.obj" />
+    <mesh file="6_collision_6.obj" />
+    <mesh file="6_collision_7.obj" />
+    <mesh file="6_collision_8.obj" />
+    <mesh file="6_collision_9.obj" />
+    <mesh file="6_collision_10.obj" />
+    <mesh file="6_collision_11.obj" />
+    <mesh file="6_collision_12.obj" />
+    <mesh file="6_collision_13.obj" />
+    <mesh file="6_collision_14.obj" />
+    <mesh file="6_collision_15.obj" />
+    <material name='color_6' specular='0.5' shininess='0.25'
+      rgba='1.0 0.341176471 0.349019608 1.0' />
+  </asset>
+  <worldbody>
+    <body name="6">
+      <site name="centroid" pos="0 0 0.01" euler="0 90 -90" />
+      <geom name="main_geom" mesh="6" class="visual" />
+      <geom mesh="6_collision_0" class="collision" />
+      <geom mesh="6_collision_1" class="collision" />
+      <geom mesh="6_collision_2" class="collision" />
+      <geom mesh="6_collision_3" class="collision" />
+      <geom mesh="6_collision_4" class="collision" />
+      <geom mesh="6_collision_5" class="collision" />
+      <geom mesh="6_collision_6" class="collision" />
+      <geom mesh="6_collision_7" class="collision" />
+      <geom mesh="6_collision_8" class="collision" />
+      <geom mesh="6_collision_9" class="collision" />
+      <geom mesh="6_collision_10" class="collision" />
+      <geom mesh="6_collision_11" class="collision" />
+      <geom mesh="6_collision_12" class="collision" />
+      <geom mesh="6_collision_13" class="collision" />
+      <geom mesh="6_collision_14" class="collision" />
+      <geom mesh="6_collision_15" class="collision" />
+    </body>
+  </worldbody>
+</mujoco>
