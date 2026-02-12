@@ -111,7 +111,12 @@ python test_policy.py +exp=test/d3 trainer.value_model.model_weights=weights/da_
 
 <br>
 
-## Citation
+### License
+
+This repository is released under the MIT License (see [LICENSE](LICENSE)).  
+Note that datasets, assets (e.g., 3D models, textures, media), and any third-party materials are **not** covered by this license and are subject to their respective licenses and usage terms.
+
+### Citation
 
 If you use this work in your research, please cite our paper.
 The BibTeX entry will be provided here upon publication.
