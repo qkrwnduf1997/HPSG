@@ -2,6 +2,8 @@
 
 Official implementation of **HPSG (Human Preference and Success-based Grasping)**, a deep reinforcement learning framework for **end-to-end 4-DoF robotic grasping from RGB-D observations**.
 
+<br>
+
 ### Motivation
 
 Preference-based reward models can capture nuanced human grasping criteria, but high preference scores do not necessarily imply successful execution. HPSG addresses this gap by integrating **human preferences** with **binary success feedback** through **Weighted Success Reward (WSR)**, enhancing grasp **reliability** by aligning subjective preferences with objective grasp outcomes.
