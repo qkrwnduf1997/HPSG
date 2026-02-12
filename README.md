@@ -23,7 +23,7 @@ Preference-based reward models can capture nuanced human grasping criteria, but 
 - Title: **Learning to Grasp by Integrating Human Preferences and Success Feedback**
 - If you use this code, please cite the paper in the citation section below.
 
-## ?Ÿ“? Environment Configuration
+## Environment Configuration
 
 ### Tested System
 
@@ -42,7 +42,7 @@ torch==2.1.1 torchrl==0.2.1 torchvision==0.13.0 tqdm==4.65.0
 
 <br>
 
-## ?Ÿš? Training Instructions
+## Training Instructions
 
 ### 1. Pre-training
 
@@ -87,7 +87,7 @@ for more available options, please check `cfg` folder
 
 <br>
 
-## ?Ÿ§? Testing policies
+## Testing policies
 
 ```bash
 python test_policy.py
@@ -107,6 +107,7 @@ python test_policy.py +exp=test/d3 trainer.value_model.model_weights=weights/da_
 
 <br>
 
-## ?Ÿ“? Citation
+## Citation
 
-If you use this work in your research, please cite:
+If you use this work in your research, please cite our paper.
+The BibTeX entry will be provided here upon publication.
