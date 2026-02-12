@@ -2,23 +2,23 @@
 
 Official implementation of **HPSG (Human Preference and Success-based Grasping)**, a deep reinforcement learning framework for **end-to-end 4-DoF robotic grasping from RGB-D observations**.
 
-## Motivation
+### Motivation
 
 Preference-based reward models can capture nuanced human grasping criteria, but high preference scores do not necessarily imply successful execution. HPSG addresses this gap by integrating **human preferences** with **binary success feedback** through **Weighted Success Reward (WSR)**, enhancing grasp **reliability** by aligning subjective preferences with objective grasp outcomes.
 
-## Method at a Glance
+### Method at a Glance
 
 - **Pre-training**: learn a primitive grasping policy with a binary success reward.
 - **Reward modeling**: train a preference-based reward model from human-ranked grasp candidates.
 - **Fine-tuning**: refine the policy with **WSR**, defined as the product of the reward model output and the binary success reward.
 
-## Repository Contents
+### Repository Contents
 
 - Training scripts for each stage: `pretraining.py`, `reward_modeling.py`, `finetuning.py`
 - Experiment presets and reproducible configs via **Hydra** (`cfg/`, `+exp=...`)
 - Evaluation script: `test_policy.py`
 
-## Paper
+### Paper
 
 - Title: **Learning to Grasp by Integrating Human Preferences and Success Feedback**
 - If you use this code, please cite the paper in the citation section below.
