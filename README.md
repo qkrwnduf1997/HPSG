@@ -23,6 +23,8 @@ Preference-based reward models can capture nuanced human grasping criteria, but 
 - Title: **Learning to Grasp by Integrating Human Preferences and Success Feedback**
 - If you use this code, please cite the paper in the citation section below.
 
+<br>
+
 ## Environment Configuration
 
 ### Tested System
