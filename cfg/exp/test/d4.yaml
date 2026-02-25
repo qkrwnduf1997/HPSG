@@ -1,0 +1,13 @@
+# @package _global_
+trainer:
+  episode_limit: 30
+  value_model:
+    model_weights: weights/trained/da_3.pth
+  reward_model:
+    model_weights: weights/trained/rm.pth
+
+# env:
+#   max_spawn_objects: 20
+
+defaults:
+  - override /env: grasping_real

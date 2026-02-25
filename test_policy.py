@@ -1,4 +1,5 @@
 import hydra
+import statistics
 from omegaconf import DictConfig
 
 from env import load_env
@@ -25,6 +26,8 @@ def test(cfg: DictConfig):
     TOTAL_GRASP_SUCCESS_COUNT = 0
     TOTAL_COMPLETION_COUNT = 0
     TOTAL_COLLSION_COUNT = 0
+    episode_grasp_success_rates = []
+    episode_collision_rates = []
 
     episode_tqdm = epi_bar(cfg.trainer.episode_limit)
     for TOTAL_EPISODES in episode_tqdm:
@@ -64,19 +67,29 @@ def test(cfg: DictConfig):
         TOTAL_STEPS += EPISODE_STEPS
         TOTAL_GRASP_SUCCESS_COUNT += EPISODE_GRASP_SUCCESS_COUNT
         TOTAL_COLLSION_COUNT += EPISODE_COLLISION_COUNT
+        episode_grasp_success_rates.append(
+            EPISODE_GRASP_SUCCESS_COUNT / EPISODE_STEPS if EPISODE_STEPS else 0.0
+        )
+        episode_collision_rates.append(
+            EPISODE_COLLISION_COUNT / EPISODE_STEPS if EPISODE_STEPS else 0.0
+        )
 
         completion_rate = TOTAL_COMPLETION_COUNT / (TOTAL_EPISODES + 1)
-        grasp_success_rate = TOTAL_GRASP_SUCCESS_COUNT / TOTAL_STEPS
+        grasp_success_rate = (
+            TOTAL_GRASP_SUCCESS_COUNT / TOTAL_STEPS if TOTAL_STEPS else 0.0
+        )
         stuck_rate = TOTAL_STUCK_COUNT / (TOTAL_EPISODES + 1)
-        collsion_rate = TOTAL_COLLSION_COUNT / TOTAL_STEPS
+        collsion_rate = TOTAL_COLLSION_COUNT / TOTAL_STEPS if TOTAL_STEPS else 0.0
+        grasp_success_rate_std = statistics.pstdev(episode_grasp_success_rates)
+        collsion_rate_std = statistics.pstdev(episode_collision_rates)
 
         pre = f"\n=============== Episode : {TOTAL_EPISODES+1} ===============\n"
         m_ga = f'{"Grasp Attempts":30} : {TOTAL_STEPS:10}\n'
         m_gs = f'{"Grasp Success":30} : {TOTAL_GRASP_SUCCESS_COUNT:10}\n'
         m_cr = f'{"Completion Rate":30} : {completion_rate:10.2%}\n'
         m_s = f'{"Stuck Rate":30} : {stuck_rate:10.2%}\n'
-        m_sr = f'{"Grasp Success Rate":30} : {grasp_success_rate:10.2%}\n'
-        m_c = f'{"Collision Rate":30} : {collsion_rate:10.2%}\n'
+        m_sr = f'{"Grasp Success Rate":30} : {grasp_success_rate:10.2%} {grasp_success_rate_std:10.2%}\n'
+        m_c = f'{"Collision Rate":30} : {collsion_rate:10.2%} {collsion_rate_std:10.2%}\n'
 
         episode_result = pre + m_ga + m_gs + m_cr + m_s + m_sr + m_c
         episode_tqdm.write(episode_result)
